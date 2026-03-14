@@ -2465,16 +2465,8 @@ async function generateYangDiffReportCommand(context: vscode.ExtensionContext) {
     'Use as NEW file'
   );
   if (!newVersion) return;
-  const oldDir = await pickFolder(
-    'Select OLD dependency folder for --old-dir',
-    'Use as OLD directory'
-  );
-  if (!oldDir) return;
-  const newDir = await pickFolder(
-    'Select NEW dependency folder for --new-dir',
-    'Use as NEW directory'
-  );
-  if (!newDir) return;
+  const oldDir = path.dirname(oldVersion);
+  const newDir = path.dirname(newVersion);
   const outputDir = await resolveOutputDir(context);
   if (!outputDir) return;
 
@@ -2491,6 +2483,8 @@ async function generateYangDiffReportCommand(context: vscode.ExtensionContext) {
   DIFF_CHANNEL.clear();
   DIFF_CHANNEL.appendLine('==> Running YANG diff tool');
   DIFF_CHANNEL.appendLine(`${ready.pythonCmd} ${args.join(' ')}`);
+  DIFF_CHANNEL.appendLine(`Using old-dir: ${oldDir}`);
+  DIFF_CHANNEL.appendLine(`Using new-dir: ${newDir}`);
 
   const cwd = getWorkspaceRootForUri(vscode.window.activeTextEditor?.document?.uri) || getFirstWorkspaceRootFsPath() || undefined;
   const res = await spawnAsyncToChannel(DIFF_CHANNEL, ready.pythonCmd, args, cwd ? { cwd } : {});

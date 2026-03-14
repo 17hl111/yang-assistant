@@ -2,7 +2,7 @@
   "name": "yang-lint-ext",
   "displayName": "YANG Lint",
   "publisher": "HaiyuLi",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "vscode": "^1.87.0"
