@@ -30,7 +30,7 @@ When you start modifying an existing module, first click the status bar action "
 
 The extension continuously updates the bundled rulesets (baseline.yaml, create.yaml, update.yaml). By default, rules are stored under `.vscode/yang-lint/rulesets` in the current workspace, and each ruleset bundle has a version number. When a newer ruleset bundle ships, the extension prompts whether to overwrite the existing rules. If you accept, the previous rules are moved to `.vscode/yang-lint/rulesets.backup.YYYYMMDD-HHMMSS`. Multiple backups may exist.
 
-You can also use your own rules by setting `yangeditor.ruleDir` in "Preferences: Open Workspace Settings" to an absolute folder path. The folder must contain the following files with the same names: `baseline.yaml`, `create.yaml`, `update.yaml`, and `schema.json`. The `schema.json` file is used to validate that your rules match the expected format. When a custom rule directory is configured, the extension uses it instead of the default `.vscode` ruleset directory; otherwise, the default directory is used.
+You can also use your own rules by setting `yangeditor.ruleDir` in "Preferences: Open Workspace Settings" to a folder path. The folder must contain the following files with the same names: `baseline.yaml`, `create.yaml`, `update.yaml`, and `schema.json`. The `schema.json` file is used to validate that your rules match the expected format. When a custom rule directory is configured, the extension uses it instead of the default `.vscode` ruleset directory; otherwise, the default directory is used. The path can be absolute, workspace‑relative, `file://` URI, or use `~` / `$HOME` for the home directory.
 
 ![Ruleset reset warning](images/reset_warning.png)
 
@@ -70,7 +70,7 @@ Design details and helper commands:
 
 The "Open YANG import UI" command provides a dedicated interface for importing third-party YANG modules. You can add local folders as sources or search `www.yangcatalog.org`, then select modules and import them into a chosen local directory in your workspace. This creates a curated, reproducible local library of dependencies so you can lint, edit, and reference external models without manually downloading files.
 
-After import, the extension writes the selected modules into your target folder and tracks them in a local manifest, making future updates and re-imports straightforward. This is especially useful when your model depends on standard or vendor YANG modules that are not already present in your repo.
+After import, the extension writes the selected modules into your target folder and tracks them in a local manifest, making future updates and re-imports straightforward. This is especially useful when your model depends on standard or vendor YANG modules that are not already present in your repo. Local search matches module name, file name, or workspace‑relative path.
 
 ![YANG import UI](images/import.png)
 
@@ -81,9 +81,9 @@ The command "generate YANG diff tool report" runs a pyang-based compatibility di
 The command then prompts you to pick:
 - OLD YANG file (`--old-version`)
 - NEW YANG file (`--new-version`)
-- OLD dependency folder (`--old-dir`)
-- NEW dependency folder (`--new-dir`)
 - Output directory (`--output-dir`, optional — defaults to `<workspace>/output` and will be created if missing)
+
+The OLD/NEW dependency folders are inferred automatically from the selected files (their parent directories).
 
 After the run, the extension opens `final_report.json` in a webview. That view includes an "AI_diff_report_summary" button. Clicking it sends the report to the same Fuelix model used by "AI change summary"; the AI summary opens in a new webview and is saved as `final_report_summary.txt` in the output directory.
 
