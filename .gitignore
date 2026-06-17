@@ -4,3 +4,9 @@ node_modules/
 dist/
 .DS_Store
 *.log
+*.vsix
+.env
+.env.*
+*.log
+.vscode-test/
+.DS_Store
